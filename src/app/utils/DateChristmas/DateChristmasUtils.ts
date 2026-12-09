@@ -1,10 +1,7 @@
-import DateYearUtils from '^/app/utils/DateYear/DateYearUtils'
-
 export const isChristmasSeason = (): boolean => {
   const currentDate = new Date()
-  const currentYear = DateYearUtils()
-  const christmasStart = new Date(currentYear, 11, 6)
-  const christmasEnd = new Date(currentYear + 1, 0, 6)
+  const month = currentDate.getMonth()
+  const day = currentDate.getDate()
 
-  return currentDate >= christmasStart && currentDate < christmasEnd
+  return (month === 11 && day >= 6) || (month === 0 && day < 6)
 }

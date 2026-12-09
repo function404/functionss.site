@@ -77,7 +77,7 @@ export default function Home() {
         <ProjectsContainer />
         <ContactContainer />
         <FooterContainer />
-        <SnowEffectComponent />
+        <SnowEffectComponent enabled={!pageLoading} />
       </div>
       <BackToTopButton />
     </div>
