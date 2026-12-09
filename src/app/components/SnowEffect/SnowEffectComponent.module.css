@@ -1,0 +1,93 @@
+.snowOverlay {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 90;
+  contain: layout style paint;
+}
+
+.snowflake {
+  position: absolute;
+  top: -14px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(235, 244, 255, 0.95) 0%,
+    rgba(210, 230, 255, 0.45) 48%,
+    rgba(200, 220, 255, 0) 75%
+  );
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  contain: layout style size;
+}
+
+.variantA {
+  animation-name: snowFallA;
+}
+
+.variantB {
+  animation-name: snowFallB;
+}
+
+.variantC {
+  animation-name: snowFallC;
+}
+
+@keyframes snowFallA {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(16px, 27vh, 0);
+  }
+  50% {
+    transform: translate3d(-8px, 54vh, 0);
+  }
+  75% {
+    transform: translate3d(20px, 81vh, 0);
+  }
+  100% {
+    transform: translate3d(8px, 108vh, 0);
+  }
+}
+
+@keyframes snowFallB {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-18px, 27vh, 0);
+  }
+  50% {
+    transform: translate3d(10px, 54vh, 0);
+  }
+  75% {
+    transform: translate3d(-14px, 81vh, 0);
+  }
+  100% {
+    transform: translate3d(-6px, 108vh, 0);
+  }
+}
+
+@keyframes snowFallC {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  33% {
+    transform: translate3d(14px, 36vh, 0);
+  }
+  66% {
+    transform: translate3d(-14px, 72vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 108vh, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowOverlay {
+    display: none;
+  }
+}

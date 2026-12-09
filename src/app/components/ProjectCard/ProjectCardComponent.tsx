@@ -85,8 +85,11 @@ export function ProjectCard({ project }: IProjectCardProps) {
    const hasCarousel = imageSources.length > 1
 
    useEffect(() => {
-      setIsImageLoading(true)
       setIsChristmas(isChristmasSeason())
+   }, [])
+
+   useEffect(() => {
+      setIsImageLoading(true)
    // eslint-disable-next-line react-hooks/exhaustive-deps
    }, [imageSources[currentImageIndex]])
   

@@ -1,38 +1,39 @@
 'use client'
 
-import React from 'react'
-import Snowfall from 'react-snowfall'
+import React, { memo } from 'react'
 
-import { SnowEffectComponentRules } from '^/app/components/SnowEffect/SnowEffectComponent.rules'
+import styles from '^/app/components/SnowEffect/SnowEffectComponent.module.css'
+import { useSnowEffectRules } from '^/app/components/SnowEffect/SnowEffectComponent.rules'
 
-export const SnowEffectComponent = () => {
-  const { animating } = SnowEffectComponentRules()
+interface SnowEffectComponentProps {
+  enabled?: boolean
+}
 
-  const renderSnow = () => {
-    if (animating) {
-      return (
-        <Snowfall
-          wind={[-0.2, 0.5]}
-          snowflakeCount={100}
-          color="rgba(220, 235, 255, 0.7)"
-          radius={[0.5, 2.5]}
-          speed={[0.2, 1.5]}
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            width: '100vw',
-            height: '100vh',
-            zIndex: 90,
-            pointerEvents: 'none',
-            filter: 'drop-shadow(0 0 4px rgba(200,220,255,0.4))'
-          }}
-        />
-      )
-    } else {
-      return null
-    }
+export const SnowEffectComponent = memo(function SnowEffectComponent({
+  enabled = true,
+}: SnowEffectComponentProps) {
+  const { shouldRender, flakes } = useSnowEffectRules(enabled)
+
+  if (!shouldRender) {
+    return null
   }
 
-  return renderSnow()
-}
+  return (
+    <div className={styles.snowOverlay} aria-hidden="true">
+      {flakes.map((flake) => (
+        <span
+          key={flake.id}
+          className={`${styles.snowflake} ${styles[flake.variant]}`}
+          style={{
+            left: flake.left,
+            width: `${flake.size}px`,
+            height: `${flake.size}px`,
+            opacity: flake.opacity,
+            animationDuration: `${flake.duration}s`,
+            animationDelay: `${flake.delay}s`,
+          }}
+        />
+      ))}
+    </div>
+  )
+})

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FaArrowUp } from 'react-icons/fa'
 import styles from './BackToTopButton.module.css'
@@ -8,7 +8,7 @@ import styles from './BackToTopButton.module.css'
 export function BackToTopButton() {
    const [isVisible, setIsVisible] = useState(false)
 
-   const checkScroll = () => {
+   const checkScroll = useCallback(() => {
       const projectsElement = document.getElementById('projects')
       let shouldShow = false
 
@@ -20,25 +20,30 @@ export function BackToTopButton() {
          shouldShow = window.scrollY > 300
       }
 
-   
-      setIsVisible(prev => {
-         if (prev !== shouldShow) {
-            return shouldShow
-         }
-         return prev
-      })
-   }
+      setIsVisible(prev => (prev !== shouldShow ? shouldShow : prev))
+   }, [])
 
-   useEffect(() => {   
-      window.addEventListener('scroll', checkScroll)
-   
+   useEffect(() => {
+      let frameId: number | null = null
+
+      const onScroll = () => {
+         if (frameId !== null) return
+         frameId = requestAnimationFrame(() => {
+            frameId = null
+            checkScroll()
+         })
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true })
       checkScroll()
 
       return () => {
-         console.log("EFFECT CLEANUP: Removing scroll listener")
-         window.removeEventListener('scroll', checkScroll)
+         if (frameId !== null) {
+            cancelAnimationFrame(frameId)
+         }
+         window.removeEventListener('scroll', onScroll)
       }
-   }, [])
+   }, [checkScroll])
 
    return (
       <AnimatePresence>
